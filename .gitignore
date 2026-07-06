@@ -1,0 +1,11 @@
+.venv/
+models/
+__pycache__/
+*.pyc
+echotrans.log
+echotrans_history.db*
+settings.user.toml
+build/
+dist/
+website/dist/
+*.spec

@@ -1,0 +1,16 @@
+# EchoTrans — fully local dictation. All packages run 100% offline after install.
+# Python 3.11+ required (tomllib). 3.12 recommended for best wheel availability.
+
+sounddevice>=0.4.6      # mic capture (bundles PortAudio on Windows/macOS)
+numpy>=1.24
+onnxruntime>=1.16       # runs the Silero VAD ONNX model (CPU, offline)
+faster-whisper>=1.0     # CTranslate2 Whisper — local STT
+pynput>=1.7.6           # global hotkey + synthetic paste keystroke
+pyperclip>=1.8.2        # clipboard save/set/restore (text only — see README)
+pystray>=0.19           # system tray icon (headless --no-ui mode)
+Pillow>=10.0            # tray icon rendering (headless mode)
+PySide6-Essentials>=6.6 # desktop UI: bottom-center overlay + dashboard
+
+# Optional — only if you have an NVIDIA GPU and want distil-large-v3 on CUDA:
+# nvidia-cublas-cu12
+# nvidia-cudnn-cu12

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EchoTrans — Speak. It just works.</title>
+<meta name="description" content="Privacy-first, fully local dictation for Windows. Voice in, polished text out — in any app. Local Whisper + local LLM. Nothing ever leaves your machine.">
+<meta property="og:title" content="EchoTrans — local dictation, zero cloud">
+<meta property="og:description" content="Speak. It just works. 100% offline speech-to-text with LLM cleanup.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="dark">
+
+<!-- ======================= NAV ======================= -->
+<nav id="nav">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#6D5EF5"/><path d="M5 11a7 7 0 0 0 14 0" stroke="#6D5EF5" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#6D5EF5" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#6D5EF5" stroke-width="2" stroke-linecap="round"/></svg>
+    EchoTrans
+  </a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#demo">Live demo</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
+  </div>
+  <a class="btn btn-accent btn-sm" href="#download">Download</a>
+</nav>
+
+<!-- ======================= HERO (CLIP 1: THE NOISE) ======================= -->
+<header class="hero" id="top">
+  <div class="hero-media">
+    <video id="v-noise" class="bg-video" muted loop playsinline preload="metadata"
+           data-src="assets/clip1-noise.mp4"></video>
+    <div class="video-fallback" aria-hidden="true"></div>
+    <div class="hero-shade"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow reveal" style="--i:0">100% local · zero cloud · Windows 11</p>
+    <h1 class="reveal" style="--i:1">Speak.<br><span class="grad">It just works.</span></h1>
+    <p class="lede reveal" style="--i:2">Hold a key, talk, release — polished text appears at your cursor
+      in any app. Whisper and a local LLM run on <em>your</em> machine.
+      No audio, no text, no telemetry ever leaves it.</p>
+    <div class="cta-row reveal" style="--i:3">
+      <a class="btn btn-accent btn-lg" href="#download">Download for Windows — free</a>
+      <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+    </div>
+    <p class="fineprint reveal" style="--i:4">No account · no subscription · open source</p>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span></span></div>
+</header>
+
+<!-- ============ SCROLL-SCRUB PARTICLE ASSEMBLY ============ -->
+<section class="assembly" id="assembly">
+  <div class="assembly-sticky">
+    <canvas id="assembly-canvas" aria-hidden="true"></canvas>
+    <div class="assembly-caption">
+      <p class="eyebrow">Scroll</p>
+      <h2>Noise, assembling into an interface.</h2>
+    </div>
+    <!-- The crisp DOM interface the particles resolve into -->
+    <div class="assembly-final" id="assembly-final" aria-hidden="true">
+      <div class="mock-transcript glass">
+        <div class="mt-title"><span class="dot"></span> Anywhere you type</div>
+        <p class="mt-line typed" id="mock-typed">The quarterly numbers look strong — let's ship the beta on Friday.</p>
+        <p class="mt-caret"></p>
+      </div>
+      <div class="mock-pill glass">
+        <span class="mp-rec"></span>
+        <span class="mp-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
+        ></span>
+        <span class="mp-hint">Ctrl+Win</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LOGO STRIP ======================= -->
+<section class="logos">
+  <p class="logos-title">Types into everything you already use</p>
+  <ul class="logo-row" id="logo-row">
+    <li>VS Code</li><li>Slack</li><li>Notion</li><li>Chrome</li>
+    <li>Word</li><li>Gmail</li><li>Terminal</li><li>Figma</li>
+  </ul>
+</section>
+
+<!-- ============ FEATURES PINNED OVER CLIP 2 (THE SIGNAL) ============ -->
+<section class="features" id="how">
+  <div class="features-sticky">
+    <div class="features-media">
+      <video id="v-signal" class="bg-video" muted loop playsinline preload="metadata"
+             data-src="assets/clip2-signal.mp4"></video>
+      <div class="video-fallback" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+    </div>
+    <div class="features-stage">
+      <div class="feature-word" data-step="0">
+        <h2>Listen</h2>
+        <div class="feature-card glass">
+          <h3>mic → VAD → Whisper</h3>
+          <p>Silero VAD gates your speech; faster-whisper transcribes it in
+             about a second — on your CPU, or your GPU when you have one.</p>
+        </div>
+      </div>
+      <div class="feature-word" data-step="1">
+        <h2>Clean</h2>
+        <div class="feature-card glass">
+          <h3>a local LLM polishes</h3>
+          <p>A small Llama running in Ollama fixes punctuation and strips the
+             “um, uh, you know” — without changing a word of your meaning.</p>
+        </div>
+      </div>
+      <div class="feature-word" data-step="2">
+        <h2>Insert</h2>
+        <div class="feature-card glass">
+          <h3>text lands at your cursor</h3>
+          <p>Clipboard-paste with restore, straight into whatever window has
+             focus. Editors, browsers, terminals, chat — everything.</p>
+        </div>
+      </div>
+      <div class="feature-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- transition: dark fades to light -->
+<div class="fade-to-light" aria-hidden="true"></div>
+
+<!-- ======================= LIVE MIC DEMO ======================= -->
+<section class="demo light" id="demo">
+  <div class="wrap">
+    <p class="eyebrow">Try the feel</p>
+    <h2>Your voice, visualized. <span class="muted">Then polished.</span></h2>
+    <p class="section-lede">This in-browser demo shows the waveform live from your mic, then
+       simulates the cleanup stage. The real app does it with Whisper + a local LLM,
+       entirely on your machine — this page never records or uploads anything.</p>
+    <div class="demo-card glass-light">
+      <canvas id="demo-wave" height="140"></canvas>
+      <div class="demo-text" id="demo-text" hidden>
+        <p class="demo-raw" id="demo-raw"></p>
+        <p class="demo-clean" id="demo-clean"></p>
+      </div>
+      <div class="demo-controls">
+        <button class="btn btn-accent" id="btn-mic">🎙 Enable microphone</button>
+        <button class="btn btn-ghost-dark" id="btn-sim">Watch a simulation instead</button>
+        <span class="demo-status" id="demo-status"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= METRICS ======================= -->
+<section class="metrics light">
+  <div class="wrap metric-grid">
+    <div class="metric reveal" style="--i:0">
+      <div class="metric-value"><span class="count" data-to="97" data-suffix="%">0</span></div>
+      <p>transcription accuracy with distil-large-v3<sup>†</sup></p>
+    </div>
+    <div class="metric reveal" style="--i:1">
+      <div class="metric-value"><span class="count" data-to="220" data-suffix=" WPM">0</span></div>
+      <p>dictate faster than anyone types</p>
+    </div>
+    <div class="metric reveal" style="--i:2">
+      <div class="metric-value"><span class="count" data-to="100" data-suffix="% local">0</span></div>
+      <p>0% cloud. Works in airplane mode.</p>
+    </div>
+  </div>
+  <p class="footnote wrap"><sup>†</sup> Word accuracy on clean English speech; varies with mic and accent.</p>
+</section>
+
+<!-- ======================= PRODUCT SHOTS ======================= -->
+<section class="product light">
+  <div class="wrap">
+    <p class="eyebrow">The app</p>
+    <h2>See everything. <span class="muted">Send nothing.</span></h2>
+    <p class="section-lede">A live status pill sits at the bottom of your screen while you dictate —
+       recording, transcribing, inserted. The dashboard keeps history, latency stats,
+       logs, and every local model on your machine, switchable in one click.</p>
+    <div class="shot-frame reveal" style="--i:0">
+      <div class="shot-bar"><i></i><i></i><i></i><span>EchoTrans</span></div>
+      <img id="shot-main" src="assets/app-home.png" alt="EchoTrans dashboard — Home page with live status and dictation stats" loading="lazy">
+    </div>
+    <div class="shot-tabs reveal" style="--i:1">
+      <button class="shot-tab active" data-shot="assets/app-home.png">Home</button>
+      <button class="shot-tab" data-shot="assets/app-history.png">History</button>
+      <button class="shot-tab" data-shot="assets/app-models.png">Models</button>
+      <button class="shot-tab" data-shot="assets/app-logs.png">Logs</button>
+    </div>
+    <div class="pill-strip reveal" style="--i:2" aria-hidden="true">
+      <img src="assets/pill-recording.png" alt="" loading="lazy">
+      <img src="assets/pill-transcribing.png" alt="" loading="lazy">
+      <img src="assets/pill-inserted.png" alt="" loading="lazy">
+    </div>
+    <p class="footnote center">The bottom-center pill: recording → transcribing → inserted.</p>
+  </div>
+</section>
+
+<!-- ======================= FREE & OPEN (id=download) ======================= -->
+<section class="free light" id="download">
+  <div class="wrap">
+    <div class="free-card glass-light reveal" style="--i:0">
+      <div class="free-left">
+        <h2>Free. Forever.<br><span class="grad">Yours.</span></h2>
+        <p>No subscription, no account, no telemetry, no “free tier”.
+           EchoTrans is open-source software that runs on your hardware —
+           which means your dictation is nobody's business but yours.</p>
+        <ul class="ticks">
+          <li>Runs 100% offline after a one-time model download</li>
+          <li>Local Whisper STT + local LLM cleanup (Ollama)</li>
+          <li>History &amp; stats stored only on your disk — one click to wipe</li>
+          <li>Compliance-friendly: nothing to DPA, nothing to audit</li>
+        </ul>
+      </div>
+      <div class="free-right">
+        <a class="btn btn-accent btn-lg" id="dl-btn" href="dist/EchoTrans-Setup.exe">⬇ Download EchoTrans-Setup.exe</a>
+        <p class="dl-meta">Windows 10/11 · 64-bit · ~350 MB installed<br>
+           macOS &amp; Linux: planned</p>
+        <details class="dl-alt">
+          <summary>Prefer to run from source?</summary>
+          <pre><code>git clone &lt;repo&gt; &amp;&amp; cd EchoTrans
+pip install -r requirements.txt
+python -m echotrans.setup_models
+ollama pull llama3.2:3b
+python -m echotrans.main</code></pre>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRIVACY STRIP ======================= -->
+<section class="privacy light" id="privacy">
+  <div class="wrap privacy-grid">
+    <div class="reveal" style="--i:0"><h3>Airplane-mode proof</h3>
+      <p>Turn networking off. Everything keeps working — the only traffic is
+         HTTP to <code>localhost</code>, where your own Ollama lives.</p></div>
+    <div class="reveal" style="--i:1"><h3>Enforced in code</h3>
+      <p>Models load with <code>local_files_only</code>, Hugging Face is forced
+         offline at startup, and the LLM client refuses any host that isn't
+         <code>127.0.0.1</code>.</p></div>
+    <div class="reveal" style="--i:2"><h3>Auditable</h3>
+      <p>A few thousand lines of Python. Grep it: no SDKs, no analytics,
+         no phone-home. The network step is one explicit setup script.</p></div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="faq light" id="faq">
+  <div class="wrap narrow">
+    <h2>Questions, answered.</h2>
+    <div class="qa" data-open="false">
+      <button class="qa-q">Is it really offline? How do I verify that?<span class="qa-icon"></span></button>
+      <div class="qa-a"><div><p>Yes. After a one-time model download, disable Wi-Fi and use it all day.
+        The app sets Hugging Face to offline mode, loads models from local cache only, and hard-refuses
+        any LLM endpoint that isn't localhost. You can also add a firewall rule blocking the app —
+        dictation keeps working, because loopback isn't routed through your adapter.</p></div></div>
+    </div>
+    <div class="qa" data-open="false">
+      <button class="qa-q">What hardware do I need?<span class="qa-icon"></span></button>
+      <div class="qa-a"><div><p>Any 64-bit Windows 10/11 machine. On CPU, the <em>small</em> Whisper model
+        transcribes a sentence in ~1–2 s. With an NVIDIA GPU, EchoTrans automatically upgrades to
+        <em>distil-large-v3</em> for better accuracy at similar speed. The cleanup LLM (llama3.2:3b)
+        runs comfortably in 4 GB of RAM/VRAM via Ollama.</p></div></div>
+    </div>
+    <div class="qa" data-open="false">
+      <button class="qa-q">How is this different from Wispr Flow or Otter?<span class="qa-icon"></span></button>
+      <div class="qa-a"><div><p>Same two-stage idea — speech-to-text, then an LLM tidies the transcript.
+        The difference is <em>where</em> it runs: their models run in their cloud on your audio;
+        EchoTrans runs both stages on your machine. For legal, healthcare, or anyone under NDA,
+        that's the whole ballgame.</p></div></div>
+    </div>
+    <div class="qa" data-open="false">
+      <button class="qa-q">Which apps does it type into?<span class="qa-icon"></span></button>
+      <div class="qa-a"><div><p>Anything with a text cursor: editors, browsers, email, chat, terminals.
+        It pastes into the focused window and restores your clipboard afterwards. Terminals that block
+        Ctrl+V can be mapped to Shift+Insert, and there's a raw type-out mode for the stubborn ones.
+        Elevated (admin) apps require running EchoTrans as admin — Windows rule, not ours.</p></div></div>
+    </div>
+    <div class="qa" data-open="false">
+      <button class="qa-q">Can I use different models?<span class="qa-icon"></span></button>
+      <div class="qa-a"><div><p>Yes. The dashboard lists every Whisper size and every Ollama model already
+        on your machine — switch either with one click, no restart. <code>ollama pull qwen2.5:3b</code>,
+        hit refresh, select it, done.</p></div></div>
+    </div>
+    <div class="qa" data-open="false">
+      <button class="qa-q">Where is my dictation history stored?<span class="qa-icon"></span></button>
+      <div class="qa-a"><div><p>In a SQLite file next to the app, on your disk, full stop. It powers the
+        History page and your stats. Export it, clear it, or turn it off entirely in Settings.</p></div></div>
+    </div>
+    <div class="qa" data-open="false">
+      <button class="qa-q">What languages does it support?<span class="qa-icon"></span></button>
+      <div class="qa-a"><div><p>Whisper's ~100 languages for transcription, with auto-detect on by default.
+        The cleanup stage is tuned for English out of the box; you can localize its system prompt in one
+        line of config.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA OVER CLIP 3 (THE CALM) ============ -->
+<section class="finale">
+  <div class="finale-media">
+    <video id="v-calm" class="bg-video" muted loop playsinline preload="metadata"
+           data-src="assets/clip3-calm.mp4"></video>
+    <div class="video-fallback" aria-hidden="true"></div>
+    <div class="hero-shade heavy"></div>
+  </div>
+  <div class="finale-inner">
+    <h2 class="reveal" style="--i:0">Your voice never<br>leaves your desk.</h2>
+    <a class="btn btn-accent btn-lg reveal" style="--i:1" href="#download">Download EchoTrans</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <span>© 2026 EchoTrans — free &amp; open source</span>
+    <span>Windows 11 today · macOS/Linux planned</span>
+    <span>mic → VAD → Whisper → local LLM → your cursor</span>
+  </div>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
