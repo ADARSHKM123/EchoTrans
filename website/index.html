@@ -10,12 +10,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body data-theme="dark">
+<body>
 
 <!-- ======================= NAV ======================= -->
 <nav id="nav">
   <a class="brand" href="#top">
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#6D5EF5"/><path d="M5 11a7 7 0 0 0 14 0" stroke="#6D5EF5" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#6D5EF5" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#6D5EF5" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="#6D5EF5"/><path d="M5 11a7 7 0 0 0 14 0" stroke="#6D5EF5" stroke-width="2" fill="none" stroke-linecap="round"/><line x1="12" y1="18" x2="12" y2="21" stroke="#6D5EF5" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="21" x2="16" y2="21" stroke="#6D5EF5" stroke-width="2" stroke-linecap="round"/></svg>
     EchoTrans
   </a>
   <div class="nav-links">
@@ -27,27 +27,26 @@
   <a class="btn btn-accent btn-sm" href="#download">Download</a>
 </nav>
 
-<!-- ======================= HERO (CLIP 1: THE NOISE) ======================= -->
+<!-- ======================= HERO ======================= -->
 <header class="hero" id="top">
-  <div class="hero-media">
-    <video id="v-noise" class="bg-video" muted loop playsinline preload="metadata"
-           data-src="assets/clip1-noise.mp4"></video>
-    <div class="video-fallback" aria-hidden="true"></div>
-    <div class="hero-shade"></div>
-  </div>
-  <div class="hero-inner">
+  <div class="wrap">
     <p class="eyebrow reveal" style="--i:0">100% local · zero cloud · Windows 11</p>
-    <h1 class="reveal" style="--i:1">Speak.<br><span class="grad">It just works.</span></h1>
+    <h1 class="reveal" style="--i:1">Speak.<br><em>It just works.</em></h1>
     <p class="lede reveal" style="--i:2">Hold a key, talk, release — polished text appears at your cursor
-      in any app. Whisper and a local LLM run on <em>your</em> machine.
+      in any app. Whisper and a local LLM run on <strong>your</strong> machine.
       No audio, no text, no telemetry ever leaves it.</p>
     <div class="cta-row reveal" style="--i:3">
       <a class="btn btn-accent btn-lg" href="#download">Download for Windows — free</a>
       <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
     </div>
     <p class="fineprint reveal" style="--i:4">No account · no subscription · open source</p>
+
+    <figure class="cinema reveal" style="--i:5" aria-label="EchoTrans — voice becoming text">
+      <video id="v-hero" class="frame-video" muted loop playsinline preload="metadata"
+             data-src="assets/hero-voiceink.mp4"></video>
+      <div class="frame-fallback" aria-hidden="true"></div>
+    </figure>
   </div>
-  <div class="scroll-cue" aria-hidden="true"><span></span></div>
 </header>
 
 <!-- ============ SCROLL-SCRUB PARTICLE ASSEMBLY ============ -->
@@ -60,12 +59,12 @@
     </div>
     <!-- The crisp DOM interface the particles resolve into -->
     <div class="assembly-final" id="assembly-final" aria-hidden="true">
-      <div class="mock-transcript glass">
+      <div class="mock-transcript">
         <div class="mt-title"><span class="dot"></span> Anywhere you type</div>
         <p class="mt-line typed" id="mock-typed">The quarterly numbers look strong — let's ship the beta on Friday.</p>
         <p class="mt-caret"></p>
       </div>
-      <div class="mock-pill glass">
+      <div class="mock-pill">
         <span class="mp-rec"></span>
         <span class="mp-bars" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
@@ -78,64 +77,64 @@
 
 <!-- ======================= LOGO STRIP ======================= -->
 <section class="logos">
-  <p class="logos-title">Types into everything you already use</p>
-  <ul class="logo-row" id="logo-row">
-    <li>VS Code</li><li>Slack</li><li>Notion</li><li>Chrome</li>
-    <li>Word</li><li>Gmail</li><li>Terminal</li><li>Figma</li>
-  </ul>
+  <div class="wrap">
+    <p class="logos-title">Types into everything you already use</p>
+    <ul class="logo-row" id="logo-row">
+      <li>VS Code</li><li>Slack</li><li>Notion</li><li>Chrome</li>
+      <li>Word</li><li>Gmail</li><li>Terminal</li><li>Figma</li>
+    </ul>
+  </div>
 </section>
 
-<!-- ============ FEATURES PINNED OVER CLIP 2 (THE SIGNAL) ============ -->
+<!-- ============ FEATURES: pinned narrative ============ -->
 <section class="features" id="how">
   <div class="features-sticky">
-    <div class="features-media">
-      <video id="v-signal" class="bg-video" muted loop playsinline preload="metadata"
-             data-src="assets/clip2-signal.mp4"></video>
-      <div class="video-fallback" aria-hidden="true"></div>
-      <div class="hero-shade"></div>
-    </div>
-    <div class="features-stage">
-      <div class="feature-word" data-step="0">
-        <h2>Listen</h2>
-        <div class="feature-card glass">
-          <h3>mic → VAD → Whisper</h3>
-          <p>Silero VAD gates your speech; faster-whisper transcribes it in
-             about a second — on your CPU, or your GPU when you have one.</p>
+    <div class="wrap features-grid">
+      <figure class="feature-media">
+        <video id="v-signal" class="frame-video" muted loop playsinline preload="metadata"
+               data-src="assets/clip2-signal.mp4"></video>
+        <div class="frame-fallback" aria-hidden="true"></div>
+      </figure>
+      <div class="features-stage">
+        <div class="feature-word" data-step="0">
+          <h2>Listen</h2>
+          <div class="feature-card">
+            <h3>mic → VAD → Whisper</h3>
+            <p>Silero VAD gates your speech; faster-whisper transcribes it in
+               about a second — on your CPU, or your GPU when you have one.</p>
+          </div>
         </div>
-      </div>
-      <div class="feature-word" data-step="1">
-        <h2>Clean</h2>
-        <div class="feature-card glass">
-          <h3>a local LLM polishes</h3>
-          <p>A small Llama running in Ollama fixes punctuation and strips the
-             “um, uh, you know” — without changing a word of your meaning.</p>
+        <div class="feature-word" data-step="1">
+          <h2>Clean</h2>
+          <div class="feature-card">
+            <h3>a local LLM polishes</h3>
+            <p>A small Llama running in Ollama fixes punctuation and strips the
+               “um, uh, you know” — without changing a word of your meaning.</p>
+          </div>
         </div>
-      </div>
-      <div class="feature-word" data-step="2">
-        <h2>Insert</h2>
-        <div class="feature-card glass">
-          <h3>text lands at your cursor</h3>
-          <p>Clipboard-paste with restore, straight into whatever window has
-             focus. Editors, browsers, terminals, chat — everything.</p>
+        <div class="feature-word" data-step="2">
+          <h2>Insert</h2>
+          <div class="feature-card">
+            <h3>text lands at your cursor</h3>
+            <p>Clipboard-paste with restore, straight into whatever window has
+               focus. Editors, browsers, terminals, chat — everything.</p>
+          </div>
         </div>
+        <div class="feature-progress" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
-      <div class="feature-progress" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
 
-<!-- transition: dark fades to light -->
-<div class="fade-to-light" aria-hidden="true"></div>
-
 <!-- ======================= LIVE MIC DEMO ======================= -->
-<section class="demo light" id="demo">
+<section class="demo" id="demo">
   <div class="wrap">
     <p class="eyebrow">Try the feel</p>
-    <h2>Your voice, visualized. <span class="muted">Then polished.</span></h2>
+    <h2>Your voice, visualized. <em>Then polished.</em></h2>
     <p class="section-lede">This in-browser demo shows the waveform live from your mic, then
        simulates the cleanup stage. The real app does it with Whisper + a local LLM,
        entirely on your machine — this page never records or uploads anything.</p>
-    <div class="demo-card glass-light">
+    <div class="demo-card">
       <canvas id="demo-wave" height="140"></canvas>
       <div class="demo-text" id="demo-text" hidden>
         <p class="demo-raw" id="demo-raw"></p>
@@ -143,7 +142,7 @@
       </div>
       <div class="demo-controls">
         <button class="btn btn-accent" id="btn-mic">🎙 Enable microphone</button>
-        <button class="btn btn-ghost-dark" id="btn-sim">Watch a simulation instead</button>
+        <button class="btn btn-ghost" id="btn-sim">Watch a simulation instead</button>
         <span class="demo-status" id="demo-status"></span>
       </div>
     </div>
@@ -151,7 +150,7 @@
 </section>
 
 <!-- ======================= METRICS ======================= -->
-<section class="metrics light">
+<section class="metrics">
   <div class="wrap metric-grid">
     <div class="metric reveal" style="--i:0">
       <div class="metric-value"><span class="count" data-to="97" data-suffix="%">0</span></div>
@@ -170,10 +169,10 @@
 </section>
 
 <!-- ======================= PRODUCT SHOTS ======================= -->
-<section class="product light">
+<section class="product">
   <div class="wrap">
     <p class="eyebrow">The app</p>
-    <h2>See everything. <span class="muted">Send nothing.</span></h2>
+    <h2>See everything. <em>Send nothing.</em></h2>
     <p class="section-lede">A live status pill sits at the bottom of your screen while you dictate —
        recording, transcribing, inserted. The dashboard keeps history, latency stats,
        logs, and every local model on your machine, switchable in one click.</p>
@@ -197,11 +196,11 @@
 </section>
 
 <!-- ======================= FREE & OPEN (id=download) ======================= -->
-<section class="free light" id="download">
+<section class="free" id="download">
   <div class="wrap">
-    <div class="free-card glass-light reveal" style="--i:0">
+    <div class="free-card reveal" style="--i:0">
       <div class="free-left">
-        <h2>Free. Forever.<br><span class="grad">Yours.</span></h2>
+        <h2>Free. Forever.<br><em>Yours.</em></h2>
         <p>No subscription, no account, no telemetry, no “free tier”.
            EchoTrans is open-source software that runs on your hardware —
            which means your dictation is nobody's business but yours.</p>
@@ -230,23 +229,23 @@ python -m echotrans.main</code></pre>
 </section>
 
 <!-- ======================= PRIVACY STRIP ======================= -->
-<section class="privacy light" id="privacy">
+<section class="privacy" id="privacy">
   <div class="wrap privacy-grid">
-    <div class="reveal" style="--i:0"><h3>Airplane-mode proof</h3>
+    <div class="reveal" style="--i:0"><span class="pnum">01</span><h3>Airplane-mode proof</h3>
       <p>Turn networking off. Everything keeps working — the only traffic is
          HTTP to <code>localhost</code>, where your own Ollama lives.</p></div>
-    <div class="reveal" style="--i:1"><h3>Enforced in code</h3>
+    <div class="reveal" style="--i:1"><span class="pnum">02</span><h3>Enforced in code</h3>
       <p>Models load with <code>local_files_only</code>, Hugging Face is forced
          offline at startup, and the LLM client refuses any host that isn't
          <code>127.0.0.1</code>.</p></div>
-    <div class="reveal" style="--i:2"><h3>Auditable</h3>
+    <div class="reveal" style="--i:2"><span class="pnum">03</span><h3>Auditable</h3>
       <p>A few thousand lines of Python. Grep it: no SDKs, no analytics,
          no phone-home. The network step is one explicit setup script.</p></div>
   </div>
 </section>
 
 <!-- ======================= FAQ ======================= -->
-<section class="faq light" id="faq">
+<section class="faq" id="faq">
   <div class="wrap narrow">
     <h2>Questions, answered.</h2>
     <div class="qa" data-open="false">
@@ -297,17 +296,16 @@ python -m echotrans.main</code></pre>
   </div>
 </section>
 
-<!-- ============ FINAL CTA OVER CLIP 3 (THE CALM) ============ -->
+<!-- ============ FINALE ============ -->
 <section class="finale">
-  <div class="finale-media">
-    <video id="v-calm" class="bg-video" muted loop playsinline preload="metadata"
-           data-src="assets/clip3-calm.mp4"></video>
-    <div class="video-fallback" aria-hidden="true"></div>
-    <div class="hero-shade heavy"></div>
-  </div>
-  <div class="finale-inner">
+  <div class="wrap">
     <h2 class="reveal" style="--i:0">Your voice never<br>leaves your desk.</h2>
     <a class="btn btn-accent btn-lg reveal" style="--i:1" href="#download">Download EchoTrans</a>
+    <figure class="cinema reveal" style="--i:2" aria-label="Calm desk, text appearing on a laptop">
+      <video id="v-calm" class="frame-video" muted loop playsinline preload="metadata"
+             data-src="assets/clip3-calm.mp4"></video>
+      <div class="frame-fallback" aria-hidden="true"></div>
+    </figure>
   </div>
 </section>
 

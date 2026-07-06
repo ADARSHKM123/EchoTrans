@@ -21,7 +21,7 @@ addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40),
 
 /* ============ videos: lazy-load + play only in view ============ */
 {
-  const vids = document.querySelectorAll(".bg-video");
+  const vids = document.querySelectorAll(".frame-video");
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
       const v = e.target;
@@ -152,9 +152,10 @@ document.querySelectorAll(".mp-bars i").forEach((b, i) => {
       const x = pt.sx + (pt.tx - pt.sx) * p + Math.sin(t * 2.2 + pt.j * 40) * jig * pt.j;
       const y = pt.sy + (pt.ty - pt.sy) * p + Math.cos(t * 2.0 + pt.j * 36) * jig * pt.j;
       const violet = pt.j > 0.15;
+      // ink + violet particles on the paper background
       ctx.fillStyle = violet
-        ? `rgba(109,94,245,${0.5 + 0.5 * p * pt.a})`
-        : `rgba(226,226,238,${0.34 + 0.5 * p * pt.a})`;
+        ? `rgba(77,62,224,${0.45 + 0.55 * p * pt.a})`
+        : `rgba(19,18,23,${0.3 + 0.55 * p * pt.a})`;
       ctx.fillRect(x, y, 2.2, 2.2);
     }
     // still mid-assembly? keep animating jitter
@@ -213,10 +214,13 @@ document.querySelectorAll(".mp-bars i").forEach((b, i) => {
       if (reduceMotion) { el.textContent = to + suffix; continue; }
       const t0 = performance.now(), dur = 1300;
       (function tick(now) {
-        const p = Math.min(1, (now - t0) / dur);
+        // clamp low too: the first rAF timestamp can precede performance.now()
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
         el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suffix;
         if (p < 1) requestAnimationFrame(tick);
       })(t0);
+      // rAF is throttled in background/headless tabs — guarantee the landing value
+      setTimeout(() => { el.textContent = to + suffix; }, dur + 150);
     }
   }, { threshold: 0.6 });
   counts.forEach(c => io.observe(c));
