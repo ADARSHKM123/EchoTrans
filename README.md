@@ -1,11 +1,31 @@
 # EchoTrans
 
-Fully-local, 100% offline dictation for Windows — a privacy-first Wispr Flow
-clone. Hold a hotkey, speak, and clean text appears at your cursor.
+Fully-local, 100% offline dictation for Windows — a privacy-first local
+alternative to cloud dictation tools like Wispr Flow and Otter. Hold a
+hotkey, speak, and clean text appears at your cursor.
 
 **No audio, text, or telemetry ever leaves the machine.** The only network
 traffic at runtime is HTTP to `localhost:11434` (your own Ollama), and
 EchoTrans refuses to start if that URL points anywhere else.
+
+![EchoTrans dashboard](website/assets/app-home.png)
+
+<p align="center">
+  <img src="website/assets/pill-recording.png" height="42" alt="recording">
+  &nbsp;<img src="website/assets/pill-transcribing.png" height="42" alt="transcribing">
+  &nbsp;<img src="website/assets/pill-inserted.png" height="42" alt="inserted">
+  <br><em>The bottom-center status pill: recording → transcribing → inserted.</em>
+</p>
+
+## Install
+
+Grab **EchoTrans-Setup.exe** from the latest GitHub Release (the installer is
+not kept in git). First launch opens a one-time wizard that downloads the
+speech models — the only moment the app ever touches the internet. You also
+need [Ollama](https://ollama.com) with the cleanup model:
+`winget install Ollama.Ollama` then `ollama pull llama3.2:3b`.
+
+Prefer source? See [Setup](#setup-windows-11) below.
 
 ## The desktop app
 
@@ -159,6 +179,22 @@ again. Installed builds keep config/models/history in `%LOCALAPPDATA%\EchoTrans`
 Ollama itself is a separate install (`winget install Ollama.Ollama`) — the
 wizard and error dialogs point users at it. Unsigned exes may trip SmartScreen;
 "More info → Run anyway", or sign the binary for distribution.
+
+## Releasing
+
+`website/dist/EchoTrans-Setup.exe` (built by `iscc packaging/EchoTrans.iss`)
+is ~82 MB and deliberately not committed. To ship: attach it to a GitHub
+Release and point the landing page's download button (`#dl-btn` in
+`website/index.html`) at the release URL.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+Asset notes: the dashboard screenshots contain fabricated demo data only; the
+three hero videos in `website/assets/` were AI-generated for this project;
+the "logo strip" on the landing page uses plain text app names, no
+third-party brand assets.
 
 ## Credits / prior art
 
